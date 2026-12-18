@@ -214,7 +214,7 @@ function testPipeFromFile (testName, hasContentLength) {
   tape(testName, function (t) {
     s.once('/pushjs', function (req, res) {
       if (req.method === 'PUT') {
-        t.equal(req.headers['content-type'], 'application/javascript')
+        t.equal(req.headers['content-type'], 'text/javascript')
         t.equal(
           req.headers['content-length'],
           (hasContentLength ? '' + fileContents.length : undefined))
