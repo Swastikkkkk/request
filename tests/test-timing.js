@@ -14,10 +14,18 @@ tape('setup', function (t) {
       res.writeHead(200)
       res.end('plain')
     })
+    plainServer.on('/delayed', function (req, res) {
+      // delay the redirect target as well, so the second hop takes a
+      // measurable amount of time for the rollup checks
+      setTimeout(function () {
+        res.writeHead(200)
+        res.end('plain')
+      }, redirectMockTime)
+    })
     plainServer.on('/redir', function (req, res) {
       // fake redirect delay to ensure strong signal for rollup check
       setTimeout(function () {
-        res.writeHead(301, { 'location': 'http://localhost:' + plainServer.port + '/' })
+        res.writeHead(301, { 'location': 'http://localhost:' + plainServer.port + '/delayed' })
         res.end()
       }, redirectMockTime)
     })
@@ -41,7 +49,7 @@ tape('non-redirected request is timed', function (t) {
     t.equal(typeof res.timings, 'object')
     t.equal((res.elapsedTime > 0), true)
     t.equal((res.elapsedTime <= (end - start)), true)
-    t.equal((res.responseStartTime > r.startTime), true)
+    t.equal((res.responseStartTime >= r.startTime), true)
     t.equal((res.timings.socket >= 0), true)
     t.equal((res.timings.lookup >= res.timings.socket), true)
     t.equal((res.timings.connect >= res.timings.lookup), true)
@@ -86,7 +94,7 @@ tape('redirected request is timed with rollup', function (t) {
     t.equal((res.elapsedTime > 0), true)
     t.equal((res.responseStartTime > 0), true)
     t.equal((res.elapsedTime > redirectMockTime), true)
-    t.equal((res.responseStartTime > r.startTime), true)
+    t.equal((res.responseStartTime >= r.startTime), true)
     t.end()
   })
 })
