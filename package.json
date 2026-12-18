@@ -84,6 +84,7 @@
     ]
   },
   "overrides": {
+    "@tootallnate/once": "2.0.1",
     "cross-spawn": "^7.0.5",
     "phantomjs-prebuilt": "npm:caseless@0.12.0"
   }
