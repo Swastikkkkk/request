@@ -48,7 +48,10 @@ tape('non-redirected request is timed', function (t) {
     t.equal((res.timingStart >= start), true)
     t.equal(typeof res.timings, 'object')
     t.equal((res.elapsedTime > 0), true)
-    t.equal((res.elapsedTime <= (end - start)), true)
+    // wall-clock (end - start) truncates to whole milliseconds while the
+    // library timings come from a higher-resolution clock, so allow for the
+    // 1ms boundary instead of flaking on sub-ms alignment
+    t.equal((res.elapsedTime <= (end - start) + 1), true)
     t.equal((res.responseStartTime >= r.startTime), true)
     t.equal((res.timings.socket >= 0), true)
     t.equal((res.timings.lookup >= res.timings.socket), true)
@@ -62,7 +65,8 @@ tape('non-redirected request is timed', function (t) {
     t.equal((res.timingPhases.firstByte > 0), true)
     t.equal((res.timingPhases.download > 0), true)
     t.equal((res.timingPhases.total > 0), true)
-    t.equal((res.timingPhases.total <= (end - start)), true)
+    // same 1ms wall-clock truncation tolerance as above
+    t.equal((res.timingPhases.total <= (end - start) + 1), true)
 
     // validate there are no unexpected properties
     var propNames = []
