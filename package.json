@@ -86,6 +86,7 @@
   "overrides": {
     "@tootallnate/once": "2.0.1",
     "ajv": "6.15.0",
+    "babel-traverse": "npm:@babel/traverse@7.29.20",
     "cross-spawn": "^7.0.5",
     "js-yaml": "3.15.3",
     "phantomjs-prebuilt": "npm:caseless@0.12.0",
