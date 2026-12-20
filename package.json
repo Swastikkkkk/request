@@ -61,7 +61,6 @@
     "browserify-istanbul": "^3.0.1",
     "buffer-equal": "^1.0.0",
     "codecov": "^3.0.4",
-    "coveralls": "^3.0.2",
     "function-bind": "^1.0.2",
     "karma": "6.4.4",
     "karma-browserify": "^8.1.0",
