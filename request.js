@@ -569,7 +569,7 @@ Request.prototype.init = function (options) {
       // Before ending the request, we had to compute the length of the whole form, asyncly
       self.setHeader(self._form.getHeaders(), true)
       self._form.getLength(function (err, length) {
-        if (!err && !isNaN(length)) {
+        if (!err && !Number.isNaN(length)) {
           self.setHeader('content-length', length)
         }
         end()
@@ -767,7 +767,7 @@ Request.prototype.start = function () {
   if (self.timeout && !self.timeoutTimer) {
     if (self.timeout < 0) {
       timeout = 0
-    } else if (typeof self.timeout === 'number' && isFinite(self.timeout)) {
+    } else if (typeof self.timeout === 'number' && Number.isFinite(self.timeout)) {
       timeout = self.timeout
     }
   }
